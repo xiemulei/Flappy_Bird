@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bkyte5fss3u3a"]
+
+[ext_resource type="Script" uid="uid://dm2jwkjivyrc5" path="res://bg.gd" id="1_t4gw0"]
+
+[node name="BG" type="Parallax2D" unique_id=1407682019]
+script = ExtResource("1_t4gw0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1959987915]

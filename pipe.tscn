@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cc8mcdggpqdnc"]
+
+[ext_resource type="Texture2D" uid="uid://d0pq87tkm4xwn" path="res://assets/pipe.png" id="1_bepn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78010"]
+size = Vector2(70, 560)
+
+[node name="Pipe" type="Area2D" unique_id=1473181160]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=506404101]
+texture = ExtResource("1_bepn3")
+centered = false
+offset = Vector2(-39, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2096932687]
+position = Vector2(0, 280)
+shape = SubResource("RectangleShape2D_78010")

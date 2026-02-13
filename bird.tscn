@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dyp34ejrwx3l2"]
+
+[ext_resource type="Script" uid="uid://nyhtmgkoa34k" path="res://bird.gd" id="1_cchwj"]
+[ext_resource type="Texture2D" uid="uid://co6neprnqx273" path="res://assets/bird1.png" id="1_j88tq"]
+[ext_resource type="Texture2D" uid="uid://433jji6mne1o" path="res://assets/bird2.png" id="2_cchwj"]
+[ext_resource type="Texture2D" uid="uid://k1pyesywjxkw" path="res://assets/bird3.png" id="3_6ljjq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_axl6x"]
+radius = 17.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yr30m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j88tq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cchwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6ljjq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_2o5yp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49975955), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_k3v35"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[node name="Bird" type="CharacterBody2D" unique_id=742301918 groups=["bird"]]
+script = ExtResource("1_cchwj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=547791171]
+shape = SubResource("CircleShape2D_axl6x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=762004319]
+sprite_frames = SubResource("SpriteFrames_yr30m")
+autoplay = "default"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=483671596]
+show_behind_parent = true
+emitting = false
+texture = ExtResource("1_j88tq")
+lifetime = 0.2
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 150.0
+scale_amount_curve = SubResource("Curve_2o5yp")
+color_ramp = SubResource("Gradient_k3v35")
+
+[node name="FlySound" type="AudioStreamPlayer2D" parent="." unique_id=994232664]
+
+[node name="ScoreSound" type="AudioStreamPlayer2D" parent="." unique_id=1717563948]

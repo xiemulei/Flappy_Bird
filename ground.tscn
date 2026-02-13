@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://celbl0a6lys4x"]
+
+[ext_resource type="PackedScene" uid="uid://bkyte5fss3u3a" path="res://bg.tscn" id="1_yh8r4"]
+[ext_resource type="Texture2D" uid="uid://3vpi4wlak7b3" path="res://assets/ground.png" id="2_t7tip"]
+
+[node name="Ground" unique_id=1407682019 instance=ExtResource("1_yh8r4")]
+repeat_size = Vector2(900, 0)
+
+[node name="Sprite2D" parent="." index="0" unique_id=1959987915]
+texture = ExtResource("2_t7tip")
+centered = false
+offset = Vector2(0, 700)

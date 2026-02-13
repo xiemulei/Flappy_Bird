@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bhjufbmjrttwt"]
+
+[ext_resource type="PackedScene" uid="uid://y0sxrced137p" path="res://sky.tscn" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://bo470tkhpvdy1" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="PackedScene" uid="uid://celbl0a6lys4x" path="res://ground.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dyp34ejrwx3l2" path="res://bird.tscn" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bd8k1eh2srovq" path="res://hud.tscn" id="4_272bh"]
+[ext_resource type="AudioStream" uid="uid://q2fymc2lk82m" path="res://assets/BGMUSIC.mp3" id="5_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(600, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(600, 20)
+
+[node name="Main" type="Node2D" unique_id=1191597399]
+script = ExtResource("1_7mycd")
+
+[node name="Sky" parent="." unique_id=1407682019 instance=ExtResource("1_1bvp3")]
+
+[node name="Ground" parent="." unique_id=1947803103 instance=ExtResource("2_lquwl")]
+
+[node name="Bird" parent="." unique_id=742301918 instance=ExtResource("3_7mycd")]
+position = Vector2(160, 300)
+
+[node name="HUD" parent="." unique_id=1674667058 instance=ExtResource("4_272bh")]
+
+[node name="PipesGroup" type="Node2D" parent="." unique_id=795453414]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1079485995]
+position = Vector2(600, 350)
+
+[node name="Timer" type="Timer" parent="." unique_id=1642836213]
+wait_time = 2.0
+
+[node name="Ceil" type="Area2D" parent="." unique_id=368593624]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceil" unique_id=158908634]
+position = Vector2(295, -9)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Floor" type="Area2D" parent="." unique_id=709519821]
+position = Vector2(0, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=130667248]
+position = Vector2(299, 110)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2142239712]
+stream = ExtResource("5_lquwl")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true
